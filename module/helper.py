@@ -1,4 +1,4 @@
-from aiogram.types import Chat, ChatMemberAdministrator, ChatMemberOwner, Message
+from aiogram.types import ChatMemberAdministrator, ChatMemberOwner, Message
 from aiogram.enums import ChatType
 from aiogram import Bot
 
@@ -22,9 +22,6 @@ async def is_admin(chat_id: int, user_id: int, bot: Bot) -> bool:
 
 def get_ping_message() -> str:
 	return random.choice(PING_MESSAGES)
-
-def bot_in_supported_chat(chat: Chat) -> bool:
-	return chat.type not in [ChatType.GROUP, ChatType.SUPERGROUP]
 
 def is_service_message(message: Message) -> bool:
 	return (
@@ -50,6 +47,9 @@ def is_service_message(message: Message) -> bool:
 		message.story or
 		None
 	) == None
+
+def is_correct_chat_type(message: Message, *chatType: ChatType) -> bool:
+	return message.chat.type in chatType
 
 def log_err(error: Exception):
 	logging.exception(error)

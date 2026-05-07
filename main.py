@@ -12,13 +12,15 @@ from private import BOT_TOKEN
 import asyncio
 import logging
 
-#TODO:
+# TODO:
 #> Больше информации о боте
 #> Команда help
 #> Аргументы команд
 #> unban -> pardon
 #> debug -> debug user
 #> Специальный сообщения для каждой команды
+
+# NOTE: декораторы и конвеиеры не лучшая идея, переделать
 
 helper.setup_logger()
 
@@ -41,7 +43,7 @@ async def on_start_command(message: Message):
 # /ban
 @DISPATCHER.message(Command("ban"))
 @wrappers.safe
-@wrappers.validate_chat_type()
+@wrappers.filter_by_supported_chat_type()
 @wrappers.bind_bot(BOT)
 @wrappers.validate_exec_is_admin()
 @wrappers.unpack_target_as_replier()
@@ -53,7 +55,7 @@ async def on_ban_command(message: Message, bot: Bot, user: User):
 # /unban
 @DISPATCHER.message(Command("unban"))
 @wrappers.safe
-@wrappers.validate_chat_type()
+@wrappers.filter_by_supported_chat_type()
 @wrappers.bind_bot(BOT)
 @wrappers.validate_exec_is_admin()
 @wrappers.unpack_target_as_replier()
@@ -66,7 +68,7 @@ async def on_unban_command(message: Message, bot: Bot, user: User):
 # /mute
 @DISPATCHER.message(Command("mute"))
 @wrappers.safe
-@wrappers.validate_chat_type()
+@wrappers.filter_by_supported_chat_type()
 @wrappers.bind_bot(BOT)
 @wrappers.validate_exec_is_admin()
 @wrappers.unpack_target_as_replier()
@@ -82,7 +84,7 @@ async def on_mute_command(message: Message, bot: Bot, user: User):
 # /unmute
 @DISPATCHER.message(Command("unmute"))
 @wrappers.safe
-@wrappers.validate_chat_type()
+@wrappers.filter_by_supported_chat_type()
 @wrappers.bind_bot(BOT)
 @wrappers.validate_exec_is_admin()
 @wrappers.unpack_target_as_replier()
@@ -166,8 +168,8 @@ async def on_censor_off_command(message: Message, _bot: Bot, _user: User):
 
 @DISPATCHER.message()
 @wrappers.safe
-@wrappers.validate_chat_type(None)
-@wrappers.discard_service_messages
+@wrappers.filter_by_supported_chat_type(fallback_message=None)
+@wrappers.filter_non_service_folder()
 @wrappers.bind_bot(BOT)
 @wrappers.unpack_user
 @wrappers.validate_bot_not_target(None)
