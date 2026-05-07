@@ -85,8 +85,32 @@ class UserAction:
 		
 		return await message.delete()
 
+async def __ban_member(bot: Bot, chat_id: int, user_id: int):
+	if not await bot.promote_chat_member(
+		chat_id,
+		user_id,
+		False,
+		False,
+		False,
+		False,
+		False,
+		False,
+		False,
+		False,
+		False,
+		False,
+		False,
+		False,
+		False,
+		False,
+		False,
+		False
+	):
+		raise Exception("У вас нет прав на данное действие")
+	return bot.ban_chat_member(chat_id, user_id)
+
 BAN_ACTION = UserAction(
-	lambda bot, chat_id, user_id: bot.ban_chat_member(chat_id, user_id),
+	lambda bot, chat_id, user_id: __ban_member(bot, chat_id, user_id),
 	no_target_err_msg="Пожалуйста, ответьте на сообщение пользователя, которого хотите забанить.",
 	bot_target_err_msg="Нельзя забанить бота.",
 	success_msg="Пользователь {} забанен.",
